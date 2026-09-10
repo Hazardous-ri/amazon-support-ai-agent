@@ -1,0 +1,18 @@
+{
+  "headline_comparison": {
+    "proposed_agent_intent_macro_f1": 1.0,
+    "proposed_agent_triage_f1": 0.7692,
+    "proposed_agent_critical_miss_rate": 0.3333,
+    "proposed_agent_judge_overall": 4.22,
+    "baseline_2_simple_tfidf_macro_f1": 1.0,
+    "baseline_1_trivial_macro_f1": 0.447
+  },
+  "judge_human_alignment": {
+    "cohen_quadratic_kappa": 0.7033,
+    "pearson_correlation": 0.9371,
+    "spearman_rho": 0.946,
+    "mean_absolute_error": 0.0878,
+    "exact_agreement_pct": 92.0,
+    "within_1_point_agreement_pct": 100.0
+  }
+}

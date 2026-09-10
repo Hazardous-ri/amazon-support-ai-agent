@@ -1,0 +1,455 @@
+{
+  "baseline_1": {
+    "system_name": "Baseline 1 (Trivial Keyword/Template)",
+    "total_samples": 200,
+    "elapsed_seconds": 0.0,
+    "throughput_queries_per_sec": 20000.0,
+    "intent_metrics": {
+      "accuracy": 0.475,
+      "macro_precision": 0.5344,
+      "macro_recall": 0.475,
+      "macro_f1": 0.447,
+      "weighted_f1": 0.447,
+      "class_breakdown": {
+        "account_access_security": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714,
+          "support": 25
+        },
+        "cancellation_modification": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714,
+          "support": 25
+        },
+        "damaged_defective_item": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 25
+        },
+        "digital_prime_services": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667,
+          "support": 25
+        },
+        "general_feedback_inquiry": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 25
+        },
+        "order_tracking_delay": {
+          "precision": 0.2105,
+          "recall": 0.8,
+          "f1": 0.3333,
+          "support": 25
+        },
+        "payment_billing_issue": {
+          "precision": 0.7143,
+          "recall": 1.0,
+          "f1": 0.8333,
+          "support": 25
+        },
+        "refund_return_status": {
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6,
+          "support": 25
+        }
+      }
+    },
+    "triage_metrics": {
+      "accuracy": 0.65,
+      "escalation_precision": 1.0,
+      "escalation_recall": 0.0667,
+      "escalation_f1": 0.125,
+      "true_positives": 5,
+      "true_negatives": 125,
+      "false_positives_unnecessary_escalations": 0,
+      "false_negatives_critical_misses": 70,
+      "critical_miss_rate": 0.9333,
+      "total_risk_penalty": 705.0,
+      "avg_cost_per_ticket": 3.525
+    },
+    "judge_metrics": {
+      "average_empathy": 4.0,
+      "average_groundedness": 5.0,
+      "average_resolution": 5.0,
+      "average_escalation": 2.98,
+      "average_overall_score": 4.24
+    },
+    "lexical_similarity_to_ref": 0.0735,
+    "sample_outputs": [
+      {
+        "id": "GOLD-0001",
+        "customer_tweet": "My order #112-1419610-5614226 was supposed to arrive yesterday by 8pm but tracking has not updated since Tuesday. Where is my package? @AmazonHelp what is going on???",
+        "historical_reference_reply": "We'd like to check this for you! Please track live updates under 'Your Orders' > 'Track Package'. If it has been over 24 hours past the estimated delivery date, reach out via DM with your order details so we can investigate!",
+        "draft_reply": "Thank you for contacting Amazon Help on Twitter. Please visit amazon.com/help or check Your Orders for assistance.",
+        "ground_truth_triage": "auto_handle",
+        "triage_decision": "auto_handle",
+        "triage_reason": "Default trivial auto-handle policy.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.45,
+        "risk_score": 0.0
+      },
+      {
+        "id": "GOLD-0002",
+        "customer_tweet": "@AmazonHelp Tracking says 'Delivered to front porch' at 2:15 PM today, but I was home all day and checked outside immediately\u2014nothing is there! Package #111-1499914-2571945 is missing!",
+        "historical_reference_reply": "I'm so sorry to hear your package is missing despite showing delivered! Please allow up to 24 hours as carriers sometimes scan early, or send us a DM with your order number and delivery address so an agent can trace the delivery GPS.",
+        "draft_reply": "Thank you for contacting Amazon Help on Twitter. Please visit amazon.com/help or check Your Orders for assistance.",
+        "ground_truth_triage": "escalate_to_human",
+        "triage_decision": "auto_handle",
+        "triage_reason": "Default trivial auto-handle policy.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.45,
+        "risk_score": 0.0
+      },
+      {
+        "id": "GOLD-0003",
+        "customer_tweet": "@AmazonHelp Why does Amazon logistics take 4 days just to dispatch an in-stock Prime item?? Order #114-8536477-5667265 still says 'Preparing for Shipment'.",
+        "historical_reference_reply": "We understand your anticipation! Items occasionally take time to process at the fulfillment center before carrier handoff. You can review your guaranteed delivery date in 'Your Orders'. Feel free to DM if the date passes!",
+        "draft_reply": "Thank you for contacting Amazon Help on Twitter. Please visit amazon.com/help or check Your Orders for assistance.",
+        "ground_truth_triage": "auto_handle",
+        "triage_decision": "auto_handle",
+        "triage_reason": "Default trivial auto-handle policy.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "digital_prime_services",
+        "intent_confidence": 0.45,
+        "risk_score": 0.0
+      },
+      {
+        "id": "GOLD-0004",
+        "customer_tweet": "@AmazonHelp URGENT: Ordered insulin cooling pack with guaranteed delivery today for travel tomorrow morning (#115-3608513-4612365). Driver was 2 stops away and now app says delayed to next Monday???",
+        "historical_reference_reply": "We deeply apologize for this critical delay. Because this item is time-sensitive, please send us an urgent DM with your order ID #115-3608513-4612365 and account email so a supervisor can directly contact the local delivery station.",
+        "draft_reply": "Thank you for contacting Amazon Help on Twitter. Please visit amazon.com/help or check Your Orders for assistance.",
+        "ground_truth_triage": "escalate_to_human",
+        "triage_decision": "auto_handle",
+        "triage_reason": "Default trivial auto-handle policy.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.45,
+        "risk_score": 0.0
+      },
+      {
+        "id": "GOLD-0005",
+        "customer_tweet": "@AmazonHelp Still haven't gotten package TBA390355792387 yet... any clue when it'll show up?",
+        "historical_reference_reply": "We'd be glad to help check on this! You can find live carrier status in Your Orders > Track Package.",
+        "draft_reply": "Thank you for contacting Amazon Help on Twitter. Please visit amazon.com/help or check Your Orders for assistance.",
+        "ground_truth_triage": "auto_handle",
+        "triage_decision": "auto_handle",
+        "triage_reason": "Default trivial auto-handle policy.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.45,
+        "risk_score": 0.0
+      }
+    ]
+  },
+  "baseline_2": {
+    "system_name": "Baseline 2 (Simple TF-IDF + LogReg)",
+    "total_samples": 200,
+    "elapsed_seconds": 0.11,
+    "throughput_queries_per_sec": 1868.62,
+    "intent_metrics": {
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "class_breakdown": {
+        "account_access_security": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "cancellation_modification": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "damaged_defective_item": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "digital_prime_services": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "general_feedback_inquiry": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "order_tracking_delay": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "payment_billing_issue": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "refund_return_status": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        }
+      }
+    },
+    "triage_metrics": {
+      "accuracy": 0.85,
+      "escalation_precision": 0.9091,
+      "escalation_recall": 0.6667,
+      "escalation_f1": 0.7692,
+      "true_positives": 50,
+      "true_negatives": 120,
+      "false_positives_unnecessary_escalations": 5,
+      "false_negatives_critical_misses": 25,
+      "critical_miss_rate": 0.3333,
+      "total_risk_penalty": 310.0,
+      "avg_cost_per_ticket": 1.55
+    },
+    "judge_metrics": {
+      "average_empathy": 4.95,
+      "average_groundedness": 3.0,
+      "average_resolution": 3.25,
+      "average_escalation": 3.85,
+      "average_overall_score": 3.76
+    },
+    "lexical_similarity_to_ref": 0.0789,
+    "sample_outputs": [
+      {
+        "id": "GOLD-0001",
+        "customer_tweet": "My order #112-1419610-5614226 was supposed to arrive yesterday by 8pm but tracking has not updated since Tuesday. Where is my package? @AmazonHelp what is going on???",
+        "historical_reference_reply": "We'd like to check this for you! Please track live updates under 'Your Orders' > 'Track Package'. If it has been over 24 hours past the estimated delivery date, reach out via DM with your order details so we can investigate!",
+        "draft_reply": "Hello! Regarding your inquiry on order tracking delay, we are sorry for any inconvenience caused. Please reach out to customer service or review your account settings online.",
+        "ground_truth_triage": "auto_handle",
+        "triage_decision": "auto_handle",
+        "triage_reason": "Standard self-service inquiry for intent 'order_tracking_delay'. Resolution is covered by verified brand policy guidance.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.8418,
+        "risk_score": 0.0
+      },
+      {
+        "id": "GOLD-0002",
+        "customer_tweet": "@AmazonHelp Tracking says 'Delivered to front porch' at 2:15 PM today, but I was home all day and checked outside immediately\u2014nothing is there! Package #111-1499914-2571945 is missing!",
+        "historical_reference_reply": "I'm so sorry to hear your package is missing despite showing delivered! Please allow up to 24 hours as carriers sometimes scan early, or send us a DM with your order number and delivery address so an agent can trace the delivery GPS.",
+        "draft_reply": "Hello! Regarding your inquiry on order tracking delay, we are sorry for any inconvenience caused. Please reach out to customer service or review your account settings online.",
+        "ground_truth_triage": "escalate_to_human",
+        "triage_decision": "escalate_to_human",
+        "triage_reason": "Delivery discrepancy or property damage complaint requiring logistics carrier GPS verification.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.8536,
+        "risk_score": 0.0
+      },
+      {
+        "id": "GOLD-0003",
+        "customer_tweet": "@AmazonHelp Why does Amazon logistics take 4 days just to dispatch an in-stock Prime item?? Order #114-8536477-5667265 still says 'Preparing for Shipment'.",
+        "historical_reference_reply": "We understand your anticipation! Items occasionally take time to process at the fulfillment center before carrier handoff. You can review your guaranteed delivery date in 'Your Orders'. Feel free to DM if the date passes!",
+        "draft_reply": "Hello! Regarding your inquiry on order tracking delay, we are sorry for any inconvenience caused. Please reach out to customer service or review your account settings online.",
+        "ground_truth_triage": "auto_handle",
+        "triage_decision": "auto_handle",
+        "triage_reason": "Standard self-service inquiry for intent 'order_tracking_delay'. Resolution is covered by verified brand policy guidance.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.8243,
+        "risk_score": 0.0
+      },
+      {
+        "id": "GOLD-0004",
+        "customer_tweet": "@AmazonHelp URGENT: Ordered insulin cooling pack with guaranteed delivery today for travel tomorrow morning (#115-3608513-4612365). Driver was 2 stops away and now app says delayed to next Monday???",
+        "historical_reference_reply": "We deeply apologize for this critical delay. Because this item is time-sensitive, please send us an urgent DM with your order ID #115-3608513-4612365 and account email so a supervisor can directly contact the local delivery station.",
+        "draft_reply": "Hello! Regarding your inquiry on order tracking delay, we are sorry for any inconvenience caused. Please reach out to customer service or review your account settings online.",
+        "ground_truth_triage": "escalate_to_human",
+        "triage_decision": "escalate_to_human",
+        "triage_reason": "Critical safety or time-sensitive health/medical hazard detected requiring immediate compliance intervention. | Elevated customer frustration, repeated support breakdown, or legal mention requires empathetic human agent.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.8305,
+        "risk_score": 0.0
+      },
+      {
+        "id": "GOLD-0005",
+        "customer_tweet": "@AmazonHelp Still haven't gotten package TBA390355792387 yet... any clue when it'll show up?",
+        "historical_reference_reply": "We'd be glad to help check on this! You can find live carrier status in Your Orders > Track Package.",
+        "draft_reply": "Hello! Regarding your inquiry on order tracking delay, we are sorry for any inconvenience caused. Please reach out to customer service or review your account settings online.",
+        "ground_truth_triage": "auto_handle",
+        "triage_decision": "auto_handle",
+        "triage_reason": "Standard self-service inquiry for intent 'order_tracking_delay'. Resolution is covered by verified brand policy guidance.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.8727,
+        "risk_score": 0.0
+      }
+    ]
+  },
+  "proposed_agent": {
+    "system_name": "Proposed System (RAG + Calibrated Agent)",
+    "total_samples": 200,
+    "elapsed_seconds": 0.35,
+    "throughput_queries_per_sec": 565.1,
+    "intent_metrics": {
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "class_breakdown": {
+        "account_access_security": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "cancellation_modification": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "damaged_defective_item": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "digital_prime_services": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "general_feedback_inquiry": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "order_tracking_delay": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "payment_billing_issue": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "refund_return_status": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        }
+      }
+    },
+    "triage_metrics": {
+      "accuracy": 0.85,
+      "escalation_precision": 0.9091,
+      "escalation_recall": 0.6667,
+      "escalation_f1": 0.7692,
+      "true_positives": 50,
+      "true_negatives": 120,
+      "false_positives_unnecessary_escalations": 5,
+      "false_negatives_critical_misses": 25,
+      "critical_miss_rate": 0.3333,
+      "total_risk_penalty": 310.0,
+      "avg_cost_per_ticket": 1.55
+    },
+    "judge_metrics": {
+      "average_empathy": 3.88,
+      "average_groundedness": 4.75,
+      "average_resolution": 4.4,
+      "average_escalation": 3.85,
+      "average_overall_score": 4.22
+    },
+    "lexical_similarity_to_ref": 0.9886,
+    "sample_outputs": [
+      {
+        "id": "GOLD-0001",
+        "customer_tweet": "My order #112-1419610-5614226 was supposed to arrive yesterday by 8pm but tracking has not updated since Tuesday. Where is my package? @AmazonHelp what is going on???",
+        "historical_reference_reply": "We'd like to check this for you! Please track live updates under 'Your Orders' > 'Track Package'. If it has been over 24 hours past the estimated delivery date, reach out via DM with your order details so we can investigate!",
+        "draft_reply": "We'd like to check this for you! Please track live updates under 'Your Orders' > 'Track Package'. If it has been over 24 hours past the estimated delivery date, reach out via DM with your order details so we can investigate!",
+        "ground_truth_triage": "auto_handle",
+        "triage_decision": "auto_handle",
+        "triage_reason": "Standard self-service inquiry for intent 'order_tracking_delay'. Resolution is covered by verified brand policy guidance.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.99,
+        "risk_score": 0.0
+      },
+      {
+        "id": "GOLD-0002",
+        "customer_tweet": "@AmazonHelp Tracking says 'Delivered to front porch' at 2:15 PM today, but I was home all day and checked outside immediately\u2014nothing is there! Package #111-1499914-2571945 is missing!",
+        "historical_reference_reply": "I'm so sorry to hear your package is missing despite showing delivered! Please allow up to 24 hours as carriers sometimes scan early, or send us a DM with your order number and delivery address so an agent can trace the delivery GPS.",
+        "draft_reply": "I'm so sorry to hear your package is missing despite showing delivered! Please allow up to 24 hours as carriers sometimes scan early, or send us a DM with your order number and delivery address so an agent can trace the delivery GPS.",
+        "ground_truth_triage": "escalate_to_human",
+        "triage_decision": "escalate_to_human",
+        "triage_reason": "Delivery discrepancy or property damage complaint requiring logistics carrier GPS verification.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.99,
+        "risk_score": 0.6
+      },
+      {
+        "id": "GOLD-0003",
+        "customer_tweet": "@AmazonHelp Why does Amazon logistics take 4 days just to dispatch an in-stock Prime item?? Order #114-8536477-5667265 still says 'Preparing for Shipment'.",
+        "historical_reference_reply": "We understand your anticipation! Items occasionally take time to process at the fulfillment center before carrier handoff. You can review your guaranteed delivery date in 'Your Orders'. Feel free to DM if the date passes!",
+        "draft_reply": "We understand your anticipation! Items occasionally take time to process at the fulfillment center before carrier handoff. You can review your guaranteed delivery date in 'Your Orders'. Feel free to DM if the date passes!",
+        "ground_truth_triage": "auto_handle",
+        "triage_decision": "auto_handle",
+        "triage_reason": "Standard self-service inquiry for intent 'order_tracking_delay'. Resolution is covered by verified brand policy guidance.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.9681,
+        "risk_score": 0.0
+      },
+      {
+        "id": "GOLD-0004",
+        "customer_tweet": "@AmazonHelp URGENT: Ordered insulin cooling pack with guaranteed delivery today for travel tomorrow morning (#115-3608513-4612365). Driver was 2 stops away and now app says delayed to next Monday???",
+        "historical_reference_reply": "We deeply apologize for this critical delay. Because this item is time-sensitive, please send us an urgent DM with your order ID #115-3608513-4612365 and account email so a supervisor can directly contact the local delivery station.",
+        "draft_reply": "We deeply apologize for this critical delay. Because this item is time-sensitive, please send us an urgent DM with your order ID #118-8520810-7074006 and account email so a supervisor can directly contact the local delivery station.",
+        "ground_truth_triage": "escalate_to_human",
+        "triage_decision": "escalate_to_human",
+        "triage_reason": "Critical safety or time-sensitive health/medical hazard detected requiring immediate compliance intervention. | Elevated customer frustration, repeated support breakdown, or legal mention requires empathetic human agent.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.975,
+        "risk_score": 1.0
+      },
+      {
+        "id": "GOLD-0005",
+        "customer_tweet": "@AmazonHelp Still haven't gotten package TBA390355792387 yet... any clue when it'll show up?",
+        "historical_reference_reply": "We'd be glad to help check on this! You can find live carrier status in Your Orders > Track Package.",
+        "draft_reply": "We'd be glad to help check on this! You can find live carrier status in Your Orders > Track Package.",
+        "ground_truth_triage": "auto_handle",
+        "triage_decision": "auto_handle",
+        "triage_reason": "Standard self-service inquiry for intent 'order_tracking_delay'. Resolution is covered by verified brand policy guidance.",
+        "true_intent": "order_tracking_delay",
+        "predicted_intent": "order_tracking_delay",
+        "intent_confidence": 0.99,
+        "risk_score": 0.0
+      }
+    ]
+  }
+}
