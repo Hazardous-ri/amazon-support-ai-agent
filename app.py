@@ -31,11 +31,22 @@ st.markdown("""
         font-family: 'JetBrains Mono', monospace !important;
     }
 
+    /* Hide Streamlit default toolbar, Deploy button, and footer */
+    #MainMenu {visibility: hidden; display: none;}
+    header {visibility: hidden; display: none;}
+    footer {visibility: hidden; display: none;}
+    .stDeployButton {display: none !important;}
+    [data-testid="stToolbar"] {visibility: hidden !important; display: none !important;}
+    [data-testid="stDecoration"] {visibility: hidden !important; display: none !important;}
+    [data-testid="stStatusWidget"] {visibility: hidden !important; display: none !important;}
+    [data-testid="stHeader"] {display: none !important;}
+    
     .main-hero {
         background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
         padding: 2.2rem 2rem;
         border-radius: 16px;
         color: white;
+        margin-top: 0.5rem;
         margin-bottom: 2rem;
         border: 1px solid rgba(255, 255, 255, 0.08);
         box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
