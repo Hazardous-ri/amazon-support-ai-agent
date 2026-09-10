@@ -1,9 +1,6 @@
 [client]
-toolbarMode = "minimal"
+toolbarMode = "viewer"
 showErrorDetails = false
-
-[ui]
-hideTopBar = true
 
 [browser]
 gatherUsageStats = false

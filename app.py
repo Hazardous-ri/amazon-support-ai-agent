@@ -31,15 +31,10 @@ st.markdown("""
         font-family: 'JetBrains Mono', monospace !important;
     }
 
-    /* Hide Streamlit default toolbar, Deploy button, and footer */
-    #MainMenu {visibility: hidden; display: none;}
-    header {visibility: hidden; display: none;}
-    footer {visibility: hidden; display: none;}
-    .stDeployButton {display: none !important;}
-    [data-testid="stToolbar"] {visibility: hidden !important; display: none !important;}
-    [data-testid="stDecoration"] {visibility: hidden !important; display: none !important;}
-    [data-testid="stStatusWidget"] {visibility: hidden !important; display: none !important;}
-    [data-testid="stHeader"] {display: none !important;}
+    /* Specifically hide ONLY the Streamlit Deploy button while keeping the settings menu */
+    .stDeployButton {display: none !important; visibility: hidden !important;}
+    [data-testid="stDeployButton"] {display: none !important; visibility: hidden !important;}
+    [data-testid="stToolbarActions"] {display: none !important; visibility: hidden !important;}
     
     .main-hero {
         background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
