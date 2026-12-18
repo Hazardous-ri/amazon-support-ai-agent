@@ -28,6 +28,14 @@ python run_eval.py
 ```
 *Executes all 3 systems across the 200-sample Golden Evaluation Set and outputs comparative results and Cohen's Kappa calibration tables.*
 
+To evaluate one system or a smaller sample, use `--system` and `--samples`:
+
+```bash
+python run_eval.py --system proposed --samples 25
+python run_eval.py --system baseline1
+python run_eval.py --system baseline2 --alignment
+```
+
 ### 3. Interactive Testing (CLI & Web UI)
 ```bash
 # Launch Interactive Terminal CLI (test custom tweets and edge cases)
@@ -39,7 +47,7 @@ streamlit run app.py
 
 ### 4. Run Unit Tests
 ```bash
-python -m unittest discover tests/
+python -m unittest discover -s tests
 ```
 
 ---

@@ -18,6 +18,7 @@ from src.agent.generator import GroundedReplyGenerator
 from src.agent.support_agent import ProductionAmazonSupportAgent
 from src.eval.metrics import compute_intent_metrics, compute_triage_metrics
 from src.utils.llm_client import MockLLMClient
+from run_eval import SYSTEMS, evaluate_selected_system
 
 class TestSupportAgentPipeline(unittest.TestCase):
     @classmethod
@@ -89,6 +90,22 @@ class TestSupportAgentPipeline(unittest.TestCase):
         t_metrics = compute_triage_metrics(t_true, t_pred)
         self.assertEqual(t_metrics["accuracy"], 1.0)
         self.assertEqual(t_metrics["critical_miss_rate"], 0.0)
+
+    def test_selected_system_evaluation(self):
+        class FakeEvaluator:
+            def evaluate_system(self, agent, system_name, max_samples):
+                return {
+                    "agent": agent,
+                    "system_name": system_name,
+                    "max_samples": max_samples,
+                }
+
+        for system, (system_name, agent_class) in SYSTEMS.items():
+            with self.subTest(system=system):
+                result = evaluate_selected_system(FakeEvaluator(), system, 7)
+                self.assertIsInstance(result["agent"], agent_class)
+                self.assertEqual(result["system_name"], system_name)
+                self.assertEqual(result["max_samples"], 7)
 
 if __name__ == "__main__":
     unittest.main()
