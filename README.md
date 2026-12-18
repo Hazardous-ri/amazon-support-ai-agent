@@ -118,9 +118,9 @@ To prove the automated evaluation harness is trustworthy, we calibrated the LLM-
 
 ```
 ├── README.md                      # Headline results, <2 min reproduction, architecture
-├── REPORT.md                      # Max-6-page technical report (Problem framing, baselines, failure analysis)
+├── REPORT.md                      # Technical report (problem framing, baselines, failure analysis)
 ├── DECISION_LOG.md                # 15 non-obvious engineering decisions & trade-offs
-├── STUDY_GUIDE.md                 # Complete pedagogical & interview preparation guide
+├── implementation_plan.md         # Implementation plan
 ├── requirements.txt               # Project dependencies
 ├── run_eval.py                    # Headline reproduction script
 ├── app.py                         # Interactive Streamlit Web Application
@@ -148,7 +148,7 @@ To prove the automated evaluation harness is trustworthy, we calibrated the LLM-
 
 ## 📄 Executive Technical Report (Deliverable 4 Summary)
 
-*Full 6-page report available in [`REPORT.md`](REPORT.md).*
+*Full technical report available in [`REPORT.md`](REPORT.md).*
 
 ### 1. Problem Framing: What "Good" Means for AmazonHelp
 - **Operational Conciseness**: Direct, empathetic Twitter replies (<280 chars) mapping directly to verified self-service workflows (e.g. `'Your Orders' > 'Return or Replace Items'`).
@@ -230,5 +230,5 @@ To prove the automated evaluation harness is trustworthy, we calibrated the LLM-
 4. **Deliverable 4 (Technical Report & Failure Analysis)**: Full [Technical Report](REPORT.md) featuring Top 5 Failure Modes and *"What is Misleading About My Headline Number?"*.
 5. **Deliverable 5 (15 Non-Obvious Decisions Log)**: [Decision Log](DECISION_LOG.md) documenting engineering choices and trade-offs.
 6. **Bonus (Interactive Operations UI)**: [`app.py`](app.py) Streamlit operations dashboard.
-7. **Bonus (Interview Mastery)**: [`STUDY_GUIDE.md`](STUDY_GUIDE.md) providing comprehensive theory and live coding walkthroughs.
+7. **Implementation plan**: [`implementation_plan.md`](implementation_plan.md) tracking planned project work.
 
